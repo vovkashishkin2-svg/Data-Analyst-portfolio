@@ -22,7 +22,7 @@ list_np = list_np.ravel()
 print(SEP)
 
 letters = np.array(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'j'])
-# буквы + числа в одном массиве → общий dtype строковый, числа станут строками
+# буквы + числа в одном массиве -> общий dtype строковый, числа станут строками
 print(np.concatenate([letters, list_np]))
 print(SEP)
 
