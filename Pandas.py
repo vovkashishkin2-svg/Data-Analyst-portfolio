@@ -25,7 +25,6 @@ print(df_1)
 print(SEP)
 
 quotes = pd.read_csv('Qwen_csv_20260201_4aqlnemng.txt', sep=';')
-# в выгрузке заголовки в скобках <> — чищу один раз, чтобы не таскать их по всему коду
 quotes.columns = quotes.columns.str.replace(r'[<>]', '', regex=True).str.strip()
 
 quotes['CLOSE_1'] = quotes['CLOSE'] * 3  # умножаю колонку целиком, лямбда тут лишняя
@@ -47,14 +46,10 @@ print(SEP)
 for col in ['OPEN', 'CLOSE', 'VOL']:
     quotes[col + '_min'] = quotes[col].min()
     quotes[col + '_max'] = quotes[col].max()
-
-# раньше тут было 755.7*2 руками — теперь считается из данных
 quotes['CLOSE_1_finish'] = quotes['CLOSE'].max() * 2
 
 for col in ['OPEN', 'CLOSE', 'HIGH', 'LOW', 'VOL']:
     quotes[col + '_r'] = quotes[col].rank(method='min', ascending=True)
-
-# порог у каждой колонки свой, держу их в одном месте
 limits = {'OPEN': 251, 'CLOSE': 232, 'HIGH': 240, 'LOW': 229, 'VOL': 9500}
 for col, limit in limits.items():
     quotes[col + '_f'] = np.where(quotes[col] > limit, 'Подходит', 'Не подходит')
@@ -75,8 +70,6 @@ def rate_open(x):
 quotes['OPEN_f_2'] = quotes['OPEN'].apply(rate_open)
 print(quotes[['OPEN_f_2', 'OPEN']])
 
-# по VOL колонок получается почти по числу уникальных объёмов —
-# для отчёта группировал бы по дате/часу, тут просто демо pivot_table
 print(quotes.pivot_table(index='TIME', columns='VOL', values='OPEN').fillna('*_*'))
 
 quotes.to_excel('Pandas_3.xlsx', index=False, sheet_name='Pandas')
